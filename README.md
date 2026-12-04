@@ -4,7 +4,7 @@ MATLAB implementation of **Constrained Multitask Optimization via Intra- and Int
 
 ## Run an experiment
 
-Use MATLAB R2025a with the Statistics and Machine Learning Toolbox and an MToP installation containing the CMT problems and CEDA-MP. Parallel runs also use the Parallel Computing Toolbox. The runner calls the platform's `MTO_CMD` entry point. The algorithm classes use the best-update flag from `Algorithm.Evaluation` and the replacement mask from `Selection_Tournament` as their second outputs. [MToP source and installation instructions](https://github.com/intLyc/MTO-Platform)
+Use MATLAB R2025a with the Statistics and Machine Learning Toolbox and [MToP v1.11 at commit `cfa80be`](https://github.com/intLyc/MTO-Platform/tree/cfa80be1a0f90601fc1b806a2cea1e8855e8291e), which contains the CMT problems and CEDA-MP. Parallel runs also use the Parallel Computing Toolbox. The runner calls the platform's `MTO_CMD` entry point. The algorithm classes use the best-update flag from `Algorithm.Evaluation` and the replacement mask from `Selection_Tournament` as their second outputs.
 
 From the root of this repository, set `platformRoot` to the folder containing `mto.m`. This example runs the complete method once on CMT1 at 10 dimensions.
 
@@ -46,3 +46,7 @@ The full method numbers the feasibility-priority population P1 and the relaxatio
 The main defaults are α = 0.15, β = 0.2, ρ = 0.3, update step c = 0.3 and success threshold γ = 0.6. The MATLAB property for γ is `Theta`. `algorithms/` contains the algorithm classes, their shared bases and the domain-adaptation helper.
 
 CMTO-ICRA builds on CEDA-MP and uses MToP operators and benchmark implementations. [CEDA paper](https://doi.org/10.1016/j.swevo.2024.101570) · [MToP paper](https://doi.org/10.1145/3812535)
+
+## SOPM evaluators
+
+The problem definitions and evaluation functions for the six single-objective SOPM tasks are in [`problems/SOPM/`](problems/SOPM/). They require MToP's `Problem` base class. See the directory README for path setup and the pinned MToP version.
