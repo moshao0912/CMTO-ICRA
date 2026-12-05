@@ -41,7 +41,7 @@ Each call saves native `MTOData` files grouped by study, problem and dimension. 
 | Ablation | `wo_EliteInject` | Disables elite offspring injection. |
 | Ablation | `wo_DualPopulation` | Uses a single population with the two constraint-handling strategies. |
 
-The full method numbers the feasibility-priority population P1 and the relaxation population P2. The incremental CEDA-MP variants use the original CEDA-MP numbering, with P1 as the relaxation population. For the dual-population methods, parent selection uses task-specific ε values. Environmental selection for the relaxation populations shares the final task's ε for the generation.
+The full method numbers the feasibility-priority population P1 and the relaxation population P2. The incremental CEDA-MP variants use the original CEDA-MP numbering, with P1 as the relaxation population.
 
 The main defaults are α = 0.15, β = 0.2, ρ = 0.3, update step c = 0.3 and success threshold γ = 0.6. The MATLAB property for γ is `Theta`. `algorithms/` contains the algorithm classes, their shared bases and the domain-adaptation helper.
 
@@ -50,3 +50,7 @@ CMTO-ICRA builds on CEDA-MP and uses MToP operators and benchmark implementation
 ## SOPM evaluators
 
 The problem definitions and evaluation functions for the six single-objective SOPM tasks are in [`problems/SOPM/`](problems/SOPM/). They require MToP's `Problem` base class. See the directory README for path setup and the pinned MToP version.
+
+## OPF problems
+
+The five OPF problem classes and their IEEE network evaluators are in [`problems/OPF/`](problems/OPF/). They require MToP v1.11 and MATPOWER 8.1. See the directory README for path setup and the available problem classes.

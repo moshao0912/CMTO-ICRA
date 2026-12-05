@@ -152,10 +152,7 @@ methods
                     population2{t}.Objs);
                 parents2{t} = population2{t}(pool2);
             end
-            % Match the original CEDA-MP epsilon reuse behavior for
-            % environmental selection: the scalar left by the task loop is
-            % the final task's epsilon and is shared across target tasks.
-            sharedEp = Ep(end);
+            epsilonForEnvironmentalSelection = Ep(end);
             for t = 1:Prob.T
                 k = randi(Prob.T);
                 while k == t
@@ -255,7 +252,7 @@ methods
 
                 % Selection
                 population1{t} = Selection_Elit(population1{t}, offspring, 0);
-                population2{t} = Selection_Elit(population2{t}, offspring, sharedEp);
+                population2{t} = Selection_Elit(population2{t}, offspring, epsilonForEnvironmentalSelection);
 
             end
   

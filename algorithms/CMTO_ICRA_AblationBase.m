@@ -154,10 +154,7 @@ methods (Access = private)
             [Ep, parents1, parents2] = Algo.freezeParents( ...
                 Prob, population1, population2, ...
                 Ep0, parents1, parents2);
-            % Match CMTO-ICRA's original CEDA-compatible epsilon reuse:
-            % mating uses task-specific Ep, environmental P2 selection uses
-            % the final task's Ep for the whole task loop.
-            sharedEp = Ep(end);
+            epsilonForEnvironmentalSelection = Ep(end);
 
             for t = 1:Prob.T
                 sourceTask = Algo.selectSourceTask(Prob.T, t);
@@ -229,7 +226,7 @@ methods (Access = private)
                 population1{t} = Selection_Elit(population1{t}, ...
                     offspring, 0);
                 population2{t} = Selection_Elit(population2{t}, ...
-                    offspring, sharedEp);
+                    offspring, epsilonForEnvironmentalSelection);
             end
         end
     end
@@ -263,7 +260,7 @@ methods (Access = private)
                     relaxedCV, population{t}.Objs);
                 parents2{t} = population{t}(relaxedPool);
             end
-            sharedEp = Ep(end);
+            epsilonForEnvironmentalSelection = Ep(end);
 
             for t = 1:Prob.T
                 sourceTask = Algo.selectSourceTask(Prob.T, t);
@@ -319,7 +316,7 @@ methods (Access = private)
                 if strategy == 1
                     selectionEpsilon = 0;
                 else
-                    selectionEpsilon = sharedEp;
+                    selectionEpsilon = epsilonForEnvironmentalSelection;
                 end
                 population{t} = Selection_Elit(population{t}, ...
                     offspring, selectionEpsilon);

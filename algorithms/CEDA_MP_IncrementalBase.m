@@ -166,11 +166,8 @@ methods
                     end
                 end
                 if Algo.EnableMechanismLog, clockSelect=tic; end
-                % Match the original CEDA_MP implementation exactly: its
-                % generation-wide scalar Ep is left at the final task's
-                % value before the environmental-selection loop begins.
-                sharedOriginalEpsilon=epsilon(end);
-                P1{t}=Selection_Elit(P1{t},offspring,sharedOriginalEpsilon);
+                epsilonForEnvironmentalSelection=epsilon(end);
+                P1{t}=Selection_Elit(P1{t},offspring,epsilonForEnvironmentalSelection);
                 P2{t}=Selection_Elit(P2{t},offspring,0);
                 if Algo.EnableMechanismLog
                     selectionTime=toc(clockSelect); row=row+1;
@@ -220,7 +217,6 @@ methods (Access = protected)
         if Algo.EnableMechanismLog, reproductionTime=toc(clockReproduction); end
     end
     function offspring=eliteOffspring(Algo,P1,P2,epsilon)
-        % Keep P1's elite ranking consistent with original CEDA's shared Ep.
         cv=P1.CVs; cv(cv<=epsilon)=0;
         [~,r1]=sortrows([cv,P1.Objs],[1 2]);
         [~,r2]=sortrows([P2.CVs,P2.Objs],[1 2]);
